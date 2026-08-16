@@ -1,0 +1,10 @@
+{
+  "name": "Finance Exam Notes",
+  "short_name": "Finance Notes",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#faf6ef",
+  "theme_color": "#1b5e3f",
+  "icons": []
+}

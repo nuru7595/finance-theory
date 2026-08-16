@@ -1,0 +1,1473 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Finance — Exam Notes</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#1b5e3f">
+  <style>
+    :root {
+      --maroon: #1b5e3f;
+      --maroon-dark: #123f2b;
+      --gold: #b08d2f;
+      --cream: #faf6ef;
+      --paper: #fffdf9;
+      --ink: #2a2320;
+      --ink-soft: #5a5049;
+      --border: #e8ddc9;
+      --green: #2f6b4f;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Noto Sans Bengali", "Hind Siliguri", "SolaimanLipi", "Vrinda", "Nirmala UI", "Kalpurush", system-ui, sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      line-height: 1.75;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    .toc-num {
+      font-family: "Noto Serif Bengali", "Noto Sans Bengali", "Hind Siliguri", serif;
+    }
+
+    header.top {
+      background: linear-gradient(135deg, var(--maroon), var(--maroon-dark));
+      color: #fdf3e7;
+      padding: 14px 20px;
+      text-align: center;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.15);
+    }
+
+    header.top h1 {
+      margin: 0;
+      font-size: 1.25rem;
+      letter-spacing: 0.3px;
+    }
+
+    .controls {
+      background: var(--paper);
+      border-bottom: 2px solid var(--border);
+      padding: 8px 14px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+
+    .controls input[type="text"] {
+      flex: 1 1 220px;
+      max-width: 340px;
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      font-family: inherit;
+      font-size: 0.85rem;
+      outline: none;
+      background: #fff;
+    }
+
+    .controls input[type="text"]:focus {
+      border-color: var(--maroon);
+    }
+
+    .controls button {
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1.5px solid var(--maroon);
+      background: #fff;
+      color: var(--maroon);
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .controls button:hover {
+      background: var(--maroon);
+      color: #fff;
+    }
+
+    .chapter-filter {
+      background: var(--paper);
+      border-bottom: 2px solid var(--border);
+      padding: 8px 14px;
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .chapter-filter button {
+      padding: 5px 12px;
+      border-radius: 20px;
+      border: 1.5px solid var(--border);
+      background: #fbf4e6;
+      color: var(--ink-soft);
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.76rem;
+      cursor: pointer;
+      transition: 0.15s;
+      white-space: nowrap;
+    }
+
+    .chapter-filter button:hover {
+      border-color: var(--maroon);
+      color: var(--maroon-dark);
+    }
+
+    .chapter-filter button.active {
+      background: var(--maroon);
+      border-color: var(--maroon);
+      color: #fff;
+    }
+
+    .layout {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 20px 0;
+    }
+
+    details.toc-wrap {
+      background: var(--paper);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 24px;
+      padding: 4px 18px;
+    }
+
+    details.toc-wrap>summary {
+      cursor: pointer;
+      font-weight: 700;
+      padding: 14px 0;
+      color: var(--maroon-dark);
+      font-size: 1.05rem;
+      list-style: none;
+    }
+
+    details.toc-wrap>summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .toc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 8px;
+      padding-bottom: 16px;
+    }
+
+    .toc-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      text-decoration: none;
+      color: var(--ink);
+      background: #fbf4e6;
+      border: 1px solid var(--border);
+      font-size: 0.85rem;
+      transition: 0.15s;
+    }
+
+    .toc-item:hover {
+      background: #f3e5c8;
+    }
+
+    #resetDone {
+      border-color: var(--ink-soft);
+      color: var(--ink-soft);
+    }
+
+    #resetDone:hover {
+      background: var(--ink-soft);
+      color: #fff;
+    }
+
+    .progress-wrap {
+      max-width: 1100px;
+      margin: 14px auto 0;
+      padding: 0 16px;
+    }
+
+    .progress-info {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--maroon-dark);
+      margin-bottom: 6px;
+    }
+
+    .progress-track {
+      background: var(--border);
+      border-radius: 20px;
+      height: 10px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--green), #4a9d74);
+      border-radius: 20px;
+      transition: width 0.3s ease;
+    }
+
+    .done-check {
+      flex-shrink: 0;
+      width: 17px;
+      height: 17px;
+      cursor: pointer;
+      accent-color: var(--green);
+    }
+
+    .toc-item.is-done {
+      background: #e9f3ec;
+      border-color: #bfe0cc;
+    }
+
+    .toc-item.is-done .toc-text {
+      text-decoration: line-through;
+      color: var(--ink-soft);
+    }
+
+    .qcard.is-done>.qsummary {
+      background: #e9f3ec;
+    }
+
+    .qcard.is-done>.qsummary .qtext {
+      text-decoration: line-through;
+      color: var(--ink-soft);
+    }
+
+    .done-bottom-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      margin-top: 18px;
+      padding: 13px 16px;
+      background: #e9f3ec;
+      border: 1.5px solid #bfe0cc;
+      border-radius: 12px;
+      color: var(--green);
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease;
+      font-family: inherit;
+    }
+
+    .done-bottom-btn:hover {
+      background: #d9ecdf;
+    }
+
+    .done-bottom-btn:active {
+      transform: scale(0.98);
+    }
+
+    .done-bottom-btn.is-marked {
+      background: var(--green);
+      color: #fff;
+      border-color: var(--green);
+    }
+
+    .toc-num {
+      font-weight: 700;
+      color: var(--maroon);
+      flex-shrink: 0;
+      font-size: 0.85rem;
+    }
+
+    .toc-text {
+      flex: 1;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .qcard {
+      background: var(--paper);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      margin-bottom: 18px;
+      overflow: hidden;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+      scroll-margin-top: 14px;
+    }
+
+    .qcard[open] {
+      box-shadow: 0 6px 20px rgba(122, 31, 43, 0.1);
+    }
+
+    .qsummary {
+      cursor: pointer;
+      list-style: none;
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #fbf4e6;
+    }
+
+    .qsummary::-webkit-details-marker {
+      display: none;
+    }
+
+    .qtext {
+      font-weight: 600;
+      flex: 1;
+      font-size: 1.02rem;
+      color: var(--ink);
+    }
+
+    .qtext b {
+      font-weight: 700;
+    }
+
+    .chev {
+      transition: transform 0.2s;
+      color: var(--ink-soft);
+      flex-shrink: 0;
+    }
+
+    .qcard[open] .chev {
+      transform: rotate(180deg);
+    }
+
+    .tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 20px;
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    .tag-supreme {
+      background: #6b1220;
+      color: #fff;
+    }
+
+    .tag-important {
+      background: var(--gold);
+      color: #402c00;
+    }
+
+    .tag-top10 {
+      background: #2f6b4f;
+      color: #fff;
+    }
+
+    .tag-top20 {
+      background: #2b6a8f;
+      color: #fff;
+    }
+
+    .tag-top30 {
+      background: #7a4fa0;
+      color: #fff;
+    }
+
+    .tag-extra {
+      background: #999;
+      color: #fff;
+    }
+
+    .tag-star {
+      background: #b5661e;
+      color: #fff;
+    }
+
+    .tag-normal {
+      background: #ccc;
+      color: #333;
+    }
+
+    .qbody {
+      padding: 10px 6px;
+    }
+
+    .note-box {
+      background: #fff8e6;
+      border-left: 4px solid var(--gold);
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      font-size: 0.88rem;
+      color: var(--ink-soft);
+      font-style: italic;
+    }
+
+    .intro-box,
+    .conclusion-box {
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      font-size: 0.96rem;
+    }
+
+    .intro-box {
+      background: #eef3ee;
+      border-left: 4px solid var(--green);
+    }
+
+    .conclusion-box {
+      background: #f3ecf7;
+      border-left: 4px solid #7a4fa0;
+    }
+
+    .sec-label {
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+      color: var(--ink-soft);
+    }
+
+    .intro-box p,
+    .conclusion-box p {
+      margin: 0;
+    }
+
+    .sub-section {
+      margin-bottom: 18px;
+    }
+
+    .sub-title {
+      color: var(--maroon-dark);
+      font-size: 1.05rem;
+      margin: 0 0 10px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--gold);
+      display: inline-block;
+    }
+
+    .points-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .point {
+      background: #fdfaf3;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-bottom: 8px;
+      font-size: 0.95rem;
+      color: var(--ink-soft);
+    }
+
+    .point b {
+      display: block;
+      color: var(--maroon-dark);
+      font-weight: 700;
+      margin-bottom: 3px;
+      font-size: 0.98rem;
+    }
+
+    .feat-label {
+      color: var(--maroon-dark);
+      font-weight: 600;
+      margin-top: 6px;
+      margin-bottom: 2px;
+      font-size: 0.93rem;
+    }
+
+    .feat-list {
+      margin: 0 0 6px;
+      padding-left: 20px;
+    }
+
+    .feat-list li {
+      margin-bottom: 3px;
+    }
+
+    .feat-example {
+      margin: 4px 0 0;
+    }
+
+    .cheat-wrap {
+      margin-top: 4px;
+    }
+
+    .cheat-wrap table {
+      border: 3px solid var(--maroon);
+    }
+
+    .compare-wrap {
+      padding-bottom: 14px;
+    }
+
+    .compare-wrap table.cheat-table {
+      border: 3px solid green;
+    }
+
+    .compare-wrap table.cheat-table thead th {
+      background: var(--green);
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    table.cheat-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      min-width: 420px;
+    }
+
+    table.cheat-table thead th {
+      background: var(--maroon);
+      color: #fff;
+      text-align: left;
+      padding: 10px 12px;
+    }
+
+    table.cheat-table td {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      color: var(--ink-soft);
+    }
+
+    table.cheat-table tr:nth-child(even) td {
+      background: #fbf6ea;
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px;
+      color: var(--ink-soft);
+      font-size: 0.85rem;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 640px) {
+      body {
+        line-height: 1.75;
+        font-size: 1rem;
+      }
+
+      header.top {
+        padding: 12px 16px;
+      }
+
+      header.top h1 {
+        font-size: 1.05rem;
+      }
+
+      .controls {
+        padding: 10px 12px;
+        gap: 8px;
+      }
+
+      .controls input[type="text"] {
+        flex: 1 1 100%;
+        max-width: none;
+        padding: 9px 12px;
+        font-size: 0.92rem;
+      }
+
+      .controls button {
+        flex: 1 1 auto;
+        padding: 8px 10px;
+        font-size: 0.8rem;
+      }
+
+      .chapter-filter {
+        padding: 8px 10px;
+        gap: 5px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .chapter-filter button {
+        padding: 6px 10px;
+        font-size: 0.72rem;
+        flex-shrink: 0;
+      }
+
+      .layout {
+        padding: 18px 0;
+      }
+
+      details.toc-wrap {
+        margin-bottom: 22px;
+        padding: 4px;
+      }
+
+      details.toc-wrap>summary {
+        padding: 14px 0;
+        font-size: 1.08rem;
+      }
+
+      details.toc-wrap,
+      details.qcard {
+        border-radius: 12px;
+      }
+
+      .toc-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        padding-bottom: 14px;
+      }
+
+      .toc-item {
+        align-items: flex-start;
+        padding: 11px 8px;
+      }
+
+      .toc-text {
+        white-space: normal;
+        overflow: visible;
+        text-overflow: clip;
+        font-size: 1rem;
+      }
+
+      .qcard {
+        margin-bottom: 16px;
+      }
+
+      .qsummary {
+        padding: 16px 10px;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .qtext {
+        font-size: 1.14rem;
+        flex-basis: 100%;
+      }
+
+      .qbody {
+        padding: 10px 6px;
+      }
+
+      .note-box {
+        padding: 11px 10px;
+        margin-bottom: 14px;
+        font-size: 0.98rem;
+      }
+
+      .intro-box,
+      .conclusion-box {
+        padding: 15px 10px;
+        margin-bottom: 16px;
+        font-size: 1.06rem;
+      }
+
+      .sub-section {
+        margin-bottom: 18px;
+      }
+
+      .sub-title {
+        font-size: 1.18rem;
+        margin-bottom: 12px;
+      }
+
+      .point {
+        padding: 13px 10px;
+        margin-bottom: 10px;
+        font-size: 1.04rem;
+      }
+
+      .point b {
+        font-size: 1.06rem;
+      }
+
+      .tag {
+        font-size: 0.8rem;
+      }
+
+      table.cheat-table {
+        font-size: 0.98rem;
+      }
+
+      table.cheat-table td,
+      table.cheat-table thead th {
+        padding: 11px 13px;
+      }
+    }
+
+    @media (max-width: 380px) {
+      header.top h1 {
+        font-size: 0.95rem;
+      }
+
+      .controls button {
+        font-size: 0.78rem;
+        padding: 8px 9px;
+      }
+    }
+  </style>
+
+<body>
+
+  <header class="top">
+    <h1>💰 Finance — Exam Notes</h1>
+  </header>
+
+  <div class="controls">
+    <input type="text" id="searchBox" placeholder="🔍 Search question (keyword)">
+    <button id="expandAll">Expand All</button>
+    <button id="collapseAll">Collapse All</button>
+    <button id="resetDone">✖ Reset All</button>
+  </div>
+
+  <div class="chapter-filter" id="chapterFilter">
+    <button class="active" data-chapter="all">All Chapters</button>
+    <button data-chapter="1">Chapter 1</button>
+    <button data-chapter="2">Chapter 2</button>
+    <button data-chapter="3">Chapter 3</button>
+    <button data-chapter="4">Chapter 4</button>
+    <button data-chapter="5">Chapter 5</button>
+    <button data-chapter="6">Chapter 6</button>
+    <button data-chapter="7">Chapter 7</button>
+    <button data-chapter="8">Chapter 8</button>
+    <button data-chapter="9">Chapter 9</button>
+    <button data-chapter="10">Chapter 10</button>
+  </div>
+
+  <div class="progress-wrap" id="progressWrap">
+    <div class="progress-info">
+      <span id="progressLabel">Done: 0 / 36</span>
+      <span id="progressPct">0%</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </div>
+
+  <div class="layout">
+
+    <details class="toc-wrap" open>
+      <summary>📑 Table of Contents — All Questions at a Glance (Chapter 1-10 — 36 Questions)</summary>
+      <div class="toc-grid">
+        <a href="#q-0" class="toc-item" data-target="q-0" data-chapter="1"><span class="toc-text">Fin 1.3: Explain the concept of business finance with examples.</span><span class="tag tag-top20">Additional</span></a>
+        <a href="#q-1" class="toc-item" data-target="q-1" data-chapter="1"><span class="toc-text">Fin 1.7: Discuss the decisions of a financial manager.</span><span class="tag tag-top20">Additional</span></a>
+        <a href="#q-2" class="toc-item" data-target="q-2" data-chapter="1"><span class="toc-text">Fin 1.8: &quot;Most financial decisions are a trade-off between risk and return.&quot; \- Explain.</span><span class="tag tag-top20">Additional</span></a>
+        <a href="#q-3" class="toc-item" data-target="q-3" data-chapter="1"><span class="toc-text">Fin 1.9: What is profit maximization?</span><span class="tag tag-important">Important</span></a>
+        <a href="#q-4" class="toc-item" data-target="q-4" data-chapter="1"><span class="toc-text">Fin 1.10: What is wealth maximization?</span><span class="tag tag-important">Important</span></a>
+        <a href="#q-5" class="toc-item" data-target="q-5" data-chapter="1"><span class="toc-text">Fin 1.11: &quot;The main objective of a business organization is wealth maximization.&quot; Explain the statement.</span><span class="tag tag-important">Important</span></a>
+        <a href="#q-6" class="toc-item" data-target="q-6" data-chapter="1"><span class="toc-text">Fin 1.12: Why is profit maximization not considered the primary objective of a company?</span><span class="tag tag-important">Important</span></a>
+        <a href="#q-7" class="toc-item" data-target="q-7" data-chapter="1"><span class="toc-text">Fin 1.13: What is an agency problem?</span><span class="tag tag-top20">Additional</span></a>
+        <a href="#q-8" class="toc-item" data-target="q-8" data-chapter="2"><span class="toc-text">Fin 2.3: Differentiate between money market and capital market.</span><span class="tag tag-top20">Additional</span></a>
+        <a href="#q-9" class="toc-item" data-target="q-9" data-chapter="2"><span class="toc-text">Fin 2.7: What are the financial institutions participating in the capital market?</span><span class="tag tag-top20">Additional</span></a>
+        <a href="#q-10" class="toc-item" data-target="q-10" data-chapter="2"><span class="toc-text">Fin 2.9: Discuss the areas of special tax exemption for corporate organizations.</span><span class="tag tag-important">Important</span></a>
+        <a href="#q-11" class="toc-item" data-target="q-11" data-chapter="3"><span class="toc-text">Fin 3.1: What is meant by time value of money?</span><span class="tag tag-important">Important</span></a>
+        <a href="#q-12" class="toc-item" data-target="q-12" data-chapter="3"><span class="toc-text">Fin 3.3: What is the reason for the time value of money?</span><span class="tag tag-top20">Additional</span></a>
+        <a href="#q-13" class="toc-item" data-target="q-13" data-chapter="3"><span class="toc-text">Fin 3.5: Describe the determinants of the time value of money.</span><span class="tag tag-important">Important</span></a>
+        <a href="#q-14" class="toc-item" data-target="q-14" data-chapter="4"><span class="toc-text">Fin 4.3: Differentiate between risk and uncertainty.</span><span class="tag tag-top20">Additional</span></a>
+        <a href="#q-15" class="toc-item" data-target="q-15" data-chapter="4"><span class="toc-text">Fin 4.5: Write the methods of reducing financial risk.</span><span class="tag tag-important">Important</span></a>
+        <a href="#q-16" class="toc-item" data-target="q-16" data-chapter="4"><span class="toc-text">Fin 4.6: Differentiate between financial risk and business risk.</span><span class="tag tag-top20">Additional</span></a>
+        <a href="#q-17" class="toc-item" data-target="q-17" data-chapter="5"><span class="toc-text">Fin 5.4: Is equity or owner&#x27;s capital free of cost?</span><span class="tag tag-important">Important</span></a>
+        <a href="#q-18" class="toc-item" data-target="q-18" data-chapter="6"><span class="toc-text">Fin 6.1: What is CAPM?</span><span class="tag tag-top20">Additional</span></a>
+        <a href="#q-19" class="toc-item" data-target="q-19" data-chapter="6"><span class="toc-text">Fin 6.5: Write the difference between the capital market line and the security market line.</span><span class="tag tag-top20">Additional</span></a>
+        <a href="#q-20" class="toc-item" data-target="q-20" data-chapter="7"><span class="toc-text">Fin 7.2: Describe the sources of short-term finance.</span><span class="tag tag-extra">Extra</span></a>
+        <a href="#q-21" class="toc-item" data-target="q-21" data-chapter="7"><span class="toc-text">Fin 7.6: Explain the concept of business loan with examples.</span><span class="tag tag-top20">Additional</span></a>
+        <a href="#q-22" class="toc-item" data-target="q-22" data-chapter="7"><span class="toc-text">Fin 7.7: Describe the characteristics of business loan.</span><span class="tag tag-top20">Additional</span></a>
+        <a href="#q-23" class="toc-item" data-target="q-23" data-chapter="7"><span class="toc-text">Fin 7.9: Write the difference between bank loan and business loan.</span><span class="tag tag-important">Important</span></a>
+        <a href="#q-24" class="toc-item" data-target="q-24" data-chapter="7"><span class="toc-text">Fin 7.24: Mention five differences between bonds and debentures.</span><span class="tag tag-top20">Additional</span></a>
+        <a href="#q-25" class="toc-item" data-target="q-25" data-chapter="8"><span class="toc-text">Fin 8.1: What is meant by net present value method? Explain with an example.</span><span class="tag tag-top20">Additional</span></a>
+        <a href="#q-26" class="toc-item" data-target="q-26" data-chapter="8"><span class="toc-text">Fin 8.2: Show the difference between net present value (NPV) and internal rate of return (IRR) method.</span><span class="tag tag-top20">Additional</span></a>
+        <a href="#q-27" class="toc-item" data-target="q-27" data-chapter="8"><span class="toc-text">Fin 8.4: Show four differences between payback period (PBP) and average rate of return (ARR).</span><span class="tag tag-important">Important</span></a>
+        <a href="#q-28" class="toc-item" data-target="q-28" data-chapter="8"><span class="toc-text">Fin 8.5: Explain the concept of capital budgeting with examples.</span><span class="tag tag-important">Important</span></a>
+        <a href="#q-29" class="toc-item" data-target="q-29" data-chapter="8"><span class="toc-text">Fin 8.7: Discuss the need for capital budgeting.</span><span class="tag tag-important">Important</span></a>
+        <a href="#q-30" class="toc-item" data-target="q-30" data-chapter="9"><span class="toc-text">Fin 9.1: Define leverage.</span><span class="tag tag-top20">Additional</span></a>
+        <a href="#q-31" class="toc-item" data-target="q-31" data-chapter="9"><span class="toc-text">Fin 9.2: Discuss the types of leverage.</span><span class="tag tag-extra">Extra</span></a>
+        <a href="#q-32" class="toc-item" data-target="q-32" data-chapter="9"><span class="toc-text">Fin 9.3: Write the difference between operating leverage and financial leverage.</span><span class="tag tag-extra">Extra</span></a>
+        <a href="#q-33" class="toc-item" data-target="q-33" data-chapter="9"><span class="toc-text">Fin 9.6: What are the characteristics of an optimum capital structure?</span><span class="tag tag-important">Important</span></a>
+        <a href="#q-34" class="toc-item" data-target="q-34" data-chapter="10"><span class="toc-text">Fin 10.1: Discuss the objectives of Bangladesh Bank.</span><span class="tag tag-top20">Additional</span></a>
+        <a href="#q-35" class="toc-item" data-target="q-35" data-chapter="10"><span class="toc-text">Fin 10.6: Discuss the functions of the World Bank.</span><span class="tag tag-extra">Extra</span></a>
+      </div>
+    </details>
+
+    <div>
+      <details class="qcard" id="q-0" data-chapter="1">
+        <summary class="qsummary">
+          <span class="qtext">Fin 1.3: Explain the concept of business finance with examples.</span>
+          <span class="tag tag-top20">Additional</span>
+          <span class="chev">▼</span>
+        </summary>
+        <div class="qbody">
+          <div class="intro-box"><p>Business finance refers to the process of managing money, funds, and investments needed to start, run, and grow a business. It includes acquiring funds, allocating them properly, and using them efficiently to achieve business goals.</p></div>
+          <div class="sub-section"><h3 class="sub-title">Examples</h3><ol class="points-list"><li class="point">Raising capital by issuing shares or taking loans.</li><li class="point">Managing daily cash flow (working capital) for operations.</li><li class="point">Investing in new machinery or expansion projects.</li><li class="point">Deciding how much profit to distribute as dividends vs. reinvest.</li></ol></div>
+          <div class="conclusion-box"><p>In short, business finance deals with how a company gets money, manages it, and uses it wisely for growth and profitability.</p></div>
+        </div>
+      </details>
+
+      <details class="qcard" id="q-1" data-chapter="1">
+        <summary class="qsummary">
+          <span class="qtext">Fin 1.7: Discuss the decisions of a financial manager.</span>
+          <span class="tag tag-top20">Additional</span>
+          <span class="chev">▼</span>
+        </summary>
+        <div class="qbody">
+          <div class="intro-box"><p>A financial manager mainly makes three types of decisions:</p></div>
+          <div class="sub-section"><h3 class="sub-title">Key Points</h3><ol class="points-list"><li class="point"><b>Investment decision</b> — Deciding where to invest funds (capital budgeting) to get the best return.</li><li class="point"><b>Financing decision</b> — Deciding the best mix of debt and equity to raise funds (capital structure).</li><li class="point"><b>Dividend decision</b> — Deciding how much profit to distribute as dividend and how much to retain for reinvestment.</li><li class="point"><b>Liquidity/Working capital decision</b> — Managing short-term assets and liabilities to ensure smooth daily operations.</li></ol></div>
+          <div class="conclusion-box"><p>These decisions together help maximize the wealth of the shareholders and ensure the financial stability of the firm.</p></div>
+        </div>
+      </details>
+
+      <details class="qcard" id="q-2" data-chapter="1">
+        <summary class="qsummary">
+          <span class="qtext">Fin 1.8: &quot;Most financial decisions are a trade-off between risk and return.&quot; \- Explain.</span>
+          <span class="tag tag-top20">Additional</span>
+          <span class="chev">▼</span>
+        </summary>
+        <div class="qbody">
+          <div class="intro-box"><p>This statement means that in finance, higher return usually comes with higher risk, and lower risk usually means lower return. A financial manager must balance both when making decisions.</p></div>
+          <div class="sub-section"><h3 class="sub-title">Explanation</h3><ol class="points-list"><li class="point"><b>High risk, high return</b> — Investments like stocks offer higher returns but carry higher risk.</li><li class="point"><b>Low risk, low return</b> — Investments like fixed deposits offer safety but lower returns.</li><li class="point"><b>Investment decisions</b> — Choosing risky projects may increase profit but also increase chance of loss.</li><li class="point"><b>Financing decisions</b> — Using more debt increases return (leverage) but also increases financial risk.</li></ol></div>
+          <div class="conclusion-box"><p>So, every financial decision requires balancing risk and expected return to achieve the best outcome for the firm.</p></div>
+        </div>
+      </details>
+
+      <details class="qcard" id="q-3" data-chapter="1">
+        <summary class="qsummary">
+          <span class="qtext">Fin 1.9: What is profit maximization?</span>
+          <span class="tag tag-important">Important</span>
+          <span class="chev">▼</span>
+        </summary>
+        <div class="qbody">
+          <div class="intro-box"><p>Profit maximization means a business tries to earn the maximum profit possible in a given period. It focuses only on increasing sales/revenue and cutting costs. It ignores risk and time value of money, and only looks at short-term profit.</p></div>
+        </div>
+      </details>
+
+      <details class="qcard" id="q-4" data-chapter="1">
+        <summary class="qsummary">
+          <span class="qtext">Fin 1.10: What is wealth maximization?</span>
+          <span class="tag tag-important">Important</span>
+          <span class="chev">▼</span>
+        </summary>
+        <div class="qbody">
+          <div class="intro-box"><p>Wealth maximization means increasing the value of the firm and shareholders&#x27; wealth (share price) in the long run. It considers both risk and time value of money, and focuses on long-term growth, not just short-term profit.</p></div>
+        </div>
+      </details>
+
+      <details class="qcard" id="q-5" data-chapter="1">
+        <summary class="qsummary">
+          <span class="qtext">Fin 1.11: &quot;The main objective of a business organization is wealth maximization.&quot; Explain the statement.</span>
+          <span class="tag tag-important">Important</span>
+          <span class="chev">▼</span>
+        </summary>
+        <div class="qbody">
+          <div class="intro-box"><p>The main goal of a business is to increase the wealth of its owners/shareholders, not just to earn short-term profit. Wealth maximization means increasing the market value of the firm&#x27;s shares over time. It considers risk, time value of money, and long-term growth, whereas profit maximization only focuses on short-term gain and ignores risk. So, wealth maximization is a better and more realistic objective for a business, as it ensures long-term survival, growth, and higher shareholder value.</p></div>
+        </div>
+      </details>
+
+      <details class="qcard" id="q-6" data-chapter="1">
+        <summary class="qsummary">
+          <span class="qtext">Fin 1.12: Why is profit maximization not considered the primary objective of a company?</span>
+          <span class="tag tag-important">Important</span>
+          <span class="chev">▼</span>
+        </summary>
+        <div class="qbody">
+          <div class="intro-box"><p>Profit maximization is not the primary objective because it has several weaknesses:</p></div>
+          <div class="sub-section"><h3 class="sub-title">Key Points</h3><ol class="points-list"><li class="point">It ignores the time value of money.</li><li class="point">It ignores risk and uncertainty.</li><li class="point">It focuses only on short-term profit, not long-term growth.</li><li class="point">It does not consider the quality or timing of profit.</li><li class="point">It can lead to unethical practices to boost profit quickly.</li></ol></div>
+          <div class="conclusion-box"><p>Because of these limitations, wealth maximization is preferred over profit maximization as a company&#x27;s main goal.</p></div>
+        </div>
+      </details>
+
+      <details class="qcard" id="q-7" data-chapter="1">
+        <summary class="qsummary">
+          <span class="qtext">Fin 1.13: What is an agency problem?</span>
+          <span class="tag tag-top20">Additional</span>
+          <span class="chev">▼</span>
+        </summary>
+        <div class="qbody">
+          <div class="intro-box"><p>Agency problem is a conflict of interest that arises when managers (agents) act in their own personal interest instead of working in the best interest of the shareholders (owners/principals) of the company. This happens because ownership and management are separate in a corporation.</p></div>
+        </div>
+      </details>
+
+      <details class="qcard" id="q-8" data-chapter="2">
+        <summary class="qsummary">
+          <span class="qtext">Fin 2.3: Differentiate between money market and capital market.</span>
+          <span class="tag tag-top20">Additional</span>
+          <span class="chev">▼</span>
+        </summary>
+        <div class="qbody">
+          <div class="cheat-wrap"><div class="sec-label">📊 Comparison Table</div><div class="table-scroll"><table class="cheat-table"><thead><tr><th>Basis</th><th>Money Market</th><th>Capital Market</th></tr></thead><tbody><tr><td>Meaning</td><td>Market for short-term funds</td><td>Market for long-term funds</td></tr><tr><td>Time period</td><td>Less than 1 year</td><td>More than 1 year</td></tr><tr><td>Instruments</td><td>T-bills, commercial paper, call money</td><td>Shares, debentures, bonds</td></tr><tr><td>Risk</td><td>Lower risk</td><td>Higher risk</td></tr><tr><td>Return</td><td>Lower return</td><td>Higher return</td></tr><tr><td>Purpose</td><td>Meets working capital needs</td><td>Meets long-term investment/expansion needs</td></tr></tbody></table></div></div>
+          <div class="conclusion-box"><p>In short, money market deals with short-term liquidity needs, while capital market deals with long-term investment and financing.</p></div>
+        </div>
+      </details>
+
+      <details class="qcard" id="q-9" data-chapter="2">
+        <summary class="qsummary">
+          <span class="qtext">Fin 2.7: What are the financial institutions participating in the capital market?</span>
+          <span class="tag tag-top20">Additional</span>
+          <span class="chev">▼</span>
+        </summary>
+        <div class="qbody">
+          <div class="intro-box"><p>Financial institutions participating in the capital market:</p></div>
+          <div class="sub-section"><h3 class="sub-title">Key Points</h3><ol class="points-list"><li class="point"><b>Commercial banks</b> — Provide long-term loans and investment services.</li><li class="point"><b>Investment banks</b> — Help companies issue shares/bonds (underwriting).</li><li class="point"><b>Insurance companies</b> — Invest premiums in long-term securities.</li><li class="point"><b>Mutual funds</b> — Pool money from investors to invest in shares/bonds.</li><li class="point"><b>Stock exchanges</b> — Provide platform for buying/selling securities (e.g., DSE, CSE).</li><li class="point"><b>Merchant banks</b> — Assist in issuing securities and corporate finance.</li><li class="point"><b>Pension funds</b> — Invest long-term savings in capital market instruments.</li></ol></div>
+          <div class="conclusion-box"><p>These institutions help mobilize and channel long-term funds between savers and businesses.</p></div>
+        </div>
+      </details>
+
+      <details class="qcard" id="q-10" data-chapter="2">
+        <summary class="qsummary">
+          <span class="qtext">Fin 2.9: Discuss the areas of special tax exemption for corporate organizations.</span>
+          <span class="tag tag-important">Important</span>
+          <span class="chev">▼</span>
+        </summary>
+        <div class="qbody">
+          <div class="intro-box"><p>Corporate organizations get special tax exemption in the following areas:</p></div>
+          <div class="sub-section"><h3 class="sub-title">Key Points</h3><ol class="points-list"><li class="point"><b>Export income</b> — Income earned from exports may get partial/full tax exemption to promote foreign trade.</li><li class="point"><b>Industries in less developed areas</b> — New industries set up in underdeveloped or special economic zones get tax holiday facilities.</li><li class="point"><b>Agro-based industries</b> — Tax exemption to encourage agricultural and food processing industries.</li><li class="point"><b>IT and software companies</b> — Special exemption to promote the ICT sector.</li><li class="point"><b>Reinvested profit</b> — Tax rebate if profit is reinvested in the business instead of distributed.</li><li class="point"><b>Charitable/religious institutions</b> — Income used for charitable or religious purposes may be exempted.</li><li class="point"><b>Foreign investment/joint ventures</b> — Tax benefits to attract foreign direct investment (FDI).</li></ol></div>
+          <div class="conclusion-box"><p>These exemptions are given by the government to encourage industrialization, exports, and economic growth.</p></div>
+        </div>
+      </details>
+
+      <details class="qcard" id="q-11" data-chapter="3">
+        <summary class="qsummary">
+          <span class="qtext">Fin 3.1: What is meant by time value of money?</span>
+          <span class="tag tag-important">Important</span>
+          <span class="chev">▼</span>
+        </summary>
+        <div class="qbody">
+          <div class="intro-box"><p>Time value of money means that money available today is worth more than the same amount in the future, because today&#x27;s money can be invested to earn interest or return. This concept is used in financial decision-making to compare cash flows occurring at different times.</p></div>
+        </div>
+      </details>
+
+      <details class="qcard" id="q-12" data-chapter="3">
+        <summary class="qsummary">
+          <span class="qtext">Fin 3.3: What is the reason for the time value of money?</span>
+          <span class="tag tag-top20">Additional</span>
+          <span class="chev">▼</span>
+        </summary>
+        <div class="qbody">
+          <div class="intro-box"><p>The main reasons for time value of money are:</p></div>
+          <div class="sub-section"><h3 class="sub-title">Key Points</h3><ol class="points-list"><li class="point"><b>Earning capacity</b> — Money can be invested to earn interest/return over time.</li><li class="point"><b>Inflation</b> — Money loses purchasing power over time.</li><li class="point"><b>Risk and uncertainty</b> — Future money is less certain than present money.</li><li class="point"><b>Preference for present consumption</b> — People generally prefer to spend/use money now rather than later.</li></ol></div>
+          <div class="conclusion-box"><p>Because of these reasons, money today is worth more than the same amount in the future.</p></div>
+        </div>
+      </details>
+
+      <details class="qcard" id="q-13" data-chapter="3">
+        <summary class="qsummary">
+          <span class="qtext">Fin 3.5: Describe the determinants of the time value of money.</span>
+          <span class="tag tag-important">Important</span>
+          <span class="chev">▼</span>
+        </summary>
+        <div class="qbody">
+          <div class="intro-box"><p>The main determinants of time value of money are:</p></div>
+          <div class="sub-section"><h3 class="sub-title">Key Points</h3><ol class="points-list"><li class="point"><b>Interest rate</b> — Higher rate increases the future value of money.</li><li class="point"><b>Time period</b> — Longer the time, higher the value change.</li><li class="point"><b>Inflation</b> — Reduces the real value of money over time.</li><li class="point"><b>Risk</b> — Higher risk requires higher return, affecting value.</li><li class="point"><b>Opportunity cost</b> — Money invested elsewhere could earn a return, so idle money loses value.</li><li class="point"><b>Compounding frequency</b> — More frequent compounding increases future value.</li></ol></div>
+          <div class="conclusion-box"><p>These factors together determine how the value of money changes over time.</p></div>
+        </div>
+      </details>
+
+      <details class="qcard" id="q-14" data-chapter="4">
+        <summary class="qsummary">
+          <span class="qtext">Fin 4.3: Differentiate between risk and uncertainty.</span>
+          <span class="tag tag-top20">Additional</span>
+          <span class="chev">▼</span>
+        </summary>
+        <div class="qbody">
+          <div class="cheat-wrap"><div class="sec-label">📊 Comparison Table</div><div class="table-scroll"><table class="cheat-table"><thead><tr><th>Basis</th><th>Risk</th><th>Uncertainty</th></tr></thead><tbody><tr><td>Meaning</td><td>Possibility of loss that can be measured</td><td>Situation where outcome is unknown and cannot be measured</td></tr><tr><td>Measurement</td><td>Can be quantified using probability</td><td>Cannot be quantified</td></tr><tr><td>Predictability</td><td>Predictable to some extent</td><td>Not predictable</td></tr><tr><td>Data availability</td><td>Historical data available</td><td>No historical data available</td></tr><tr><td>Example</td><td>Stock price fluctuation</td><td>Natural disaster, sudden policy change</td></tr></tbody></table></div></div>
+          <div class="conclusion-box"><p>In short, risk is measurable and predictable to some extent, while uncertainty is unpredictable and cannot be measured.</p></div>
+        </div>
+      </details>
+
+      <details class="qcard" id="q-15" data-chapter="4">
+        <summary class="qsummary">
+          <span class="qtext">Fin 4.5: Write the methods of reducing financial risk.</span>
+          <span class="tag tag-important">Important</span>
+          <span class="chev">▼</span>
+        </summary>
+        <div class="qbody">
+          <div class="intro-box"><p>Methods of reducing financial risk:</p></div>
+          <div class="sub-section"><h3 class="sub-title">Key Points</h3><ol class="points-list"><li class="point"><b>Diversification</b> — Investing in different assets to spread risk.</li><li class="point"><b>Insurance</b> — Transferring risk to an insurance company.</li><li class="point"><b>Hedging</b> — Using financial instruments (like futures, options) to offset risk.</li><li class="point"><b>Proper financial planning</b> — Careful budgeting and forecasting.</li><li class="point"><b>Maintaining reserves</b> — Keeping emergency funds for uncertain situations.</li><li class="point"><b>Credit analysis</b> — Checking creditworthiness before lending/investing.</li><li class="point"><b>Using debt and equity mix wisely</b> — Balanced capital structure to avoid excess risk.</li></ol></div>
+          <div class="conclusion-box"><p>These methods help a firm or investor lower the chance and impact of financial loss.</p></div>
+        </div>
+      </details>
+
+      <details class="qcard" id="q-16" data-chapter="4">
+        <summary class="qsummary">
+          <span class="qtext">Fin 4.6: Differentiate between financial risk and business risk.</span>
+          <span class="tag tag-top20">Additional</span>
+          <span class="chev">▼</span>
+        </summary>
+        <div class="qbody">
+          <div class="cheat-wrap"><div class="sec-label">📊 Comparison Table</div><div class="table-scroll"><table class="cheat-table"><thead><tr><th>Basis</th><th>Financial Risk</th><th>Business Risk</th></tr></thead><tbody><tr><td>Meaning</td><td>Risk arising from use of debt/borrowed funds</td><td>Risk arising from normal business operations</td></tr><tr><td>Cause</td><td>Due to fixed financial obligations (interest, loan repayment)</td><td>Due to sales fluctuation, competition, cost changes</td></tr><tr><td>Depends on</td><td>Capital structure (debt-equity mix)</td><td>Nature of business/industry</td></tr><tr><td>Control</td><td>Can be controlled by managing debt level</td><td>Harder to control, depends on market conditions</td></tr><tr><td>Example</td><td>Inability to pay interest/loan installment</td><td>Decrease in sales due to competition</td></tr></tbody></table></div></div>
+          <div class="conclusion-box"><p>In short, financial risk comes from borrowing, while business risk comes from the nature of the business operations itself.</p></div>
+        </div>
+      </details>
+
+      <details class="qcard" id="q-17" data-chapter="5">
+        <summary class="qsummary">
+          <span class="qtext">Fin 5.4: Is equity or owner&#x27;s capital free of cost?</span>
+          <span class="tag tag-important">Important</span>
+          <span class="chev">▼</span>
+        </summary>
+        <div class="qbody">
+          <div class="intro-box"><p>No, equity or owner&#x27;s capital is not free of cost. Although it does not require fixed payments like interest on debt, it has an implicit cost called the <b>cost of equity</b>, which is the return expected by shareholders (like dividends and capital gains) for investing their money and bearing risk. So, equity capital is actually more expensive than debt in many cases, because shareholders demand higher returns for higher risk.</p></div>
+        </div>
+      </details>
+
+      <details class="qcard" id="q-18" data-chapter="6">
+        <summary class="qsummary">
+          <span class="qtext">Fin 6.1: What is CAPM?</span>
+          <span class="tag tag-top20">Additional</span>
+          <span class="chev">▼</span>
+        </summary>
+        <div class="qbody">
+          <div class="intro-box"><p>CAPM (Capital Asset Pricing Model) is a model used to calculate the expected/required rate of return on an investment based on its risk level compared to the overall market. It shows the relationship between risk and expected return.</p></div>
+          <div class="sub-section"><h3 class="sub-title">Formula</h3><p><b>Expected Return = Risk-free rate + Beta × (Market return − Risk-free rate)</b></p></div>
+        </div>
+      </details>
+
+      <details class="qcard" id="q-19" data-chapter="6">
+        <summary class="qsummary">
+          <span class="qtext">Fin 6.5: Write the difference between the capital market line and the security market line.</span>
+          <span class="tag tag-top20">Additional</span>
+          <span class="chev">▼</span>
+        </summary>
+        <div class="qbody">
+          <div class="cheat-wrap"><div class="sec-label">📊 Comparison Table</div><div class="table-scroll"><table class="cheat-table"><thead><tr><th>Basis</th><th>Capital Market Line (CML)</th><th>Security Market Line (SML)</th></tr></thead><tbody><tr><td>Meaning</td><td>Shows risk-return relationship of efficient portfolios</td><td>Shows risk-return relationship of individual securities/portfolios</td></tr><tr><td>Risk measure</td><td>Uses total risk (standard deviation)</td><td>Uses systematic risk (Beta)</td></tr><tr><td>Applicable to</td><td>Only efficient portfolios</td><td>All securities (efficient or not)</td></tr><tr><td>Based on</td><td>Capital Market Theory</td><td>CAPM (Capital Asset Pricing Model)</td></tr><tr><td>Slope</td><td>Sharpe ratio</td><td>Market risk premium</td></tr></tbody></table></div></div>
+          <div class="conclusion-box"><p>In short, CML applies only to efficient portfolios using total risk, while SML applies to all securities using systematic risk (Beta).</p></div>
+        </div>
+      </details>
+
+      <details class="qcard" id="q-20" data-chapter="7">
+        <summary class="qsummary">
+          <span class="qtext">Fin 7.2: Describe the sources of short-term finance.</span>
+          <span class="tag tag-extra">Extra</span>
+          <span class="chev">▼</span>
+        </summary>
+        <div class="qbody">
+          <div class="intro-box"><p>Sources of short-term finance:</p></div>
+          <div class="sub-section"><h3 class="sub-title">Key Points</h3><ol class="points-list"><li class="point"><b>Trade credit</b> — Buying goods on credit from suppliers.</li><li class="point"><b>Bank overdraft</b> — Withdrawing more money than available in bank account (up to a limit).</li><li class="point"><b>Commercial paper</b> — Short-term unsecured promissory note issued by companies.</li><li class="point"><b>Bank loan (short-term)</b> — Loan taken from bank for a short period.</li><li class="point"><b>Factoring</b> — Selling accounts receivable to a third party for immediate cash.</li><li class="point"><b>Advances from customers</b> — Taking advance payment from customers before delivery.</li><li class="point"><b>Accrued expenses</b> — Unpaid expenses like wages/taxes used temporarily as a source of fund.</li></ol></div>
+          <div class="conclusion-box"><p>These sources help a business meet its short-term working capital needs.</p></div>
+        </div>
+      </details>
+
+      <details class="qcard" id="q-21" data-chapter="7">
+        <summary class="qsummary">
+          <span class="qtext">Fin 7.6: Explain the concept of business loan with examples.</span>
+          <span class="tag tag-top20">Additional</span>
+          <span class="chev">▼</span>
+        </summary>
+        <div class="qbody">
+          <div class="intro-box"><p>A business loan is a sum of money borrowed by a business from a bank or financial institution to meet its financial needs, such as starting, running, or expanding the business. It is usually repaid with interest over a fixed period.</p></div>
+          <div class="sub-section"><h3 class="sub-title">Examples</h3><ol class="points-list"><li class="point">Loan taken to buy machinery or equipment.</li><li class="point">Loan for working capital (day-to-day expenses).</li><li class="point">Loan to open a new branch or shop.</li><li class="point">Loan for purchasing raw materials or inventory.</li></ol></div>
+          <div class="conclusion-box"><p>In short, a business loan helps a company get the necessary funds to operate and grow, which is repaid in installments with interest.</p></div>
+        </div>
+      </details>
+
+      <details class="qcard" id="q-22" data-chapter="7">
+        <summary class="qsummary">
+          <span class="qtext">Fin 7.7: Describe the characteristics of business loan.</span>
+          <span class="tag tag-top20">Additional</span>
+          <span class="chev">▼</span>
+        </summary>
+        <div class="qbody">
+          <div class="intro-box"><p>Characteristics of business loan:</p></div>
+          <div class="sub-section"><h3 class="sub-title">Key Points</h3><ol class="points-list"><li class="point"><b>Purpose specific</b> — Given only for business needs like expansion, machinery, or working capital.</li><li class="point"><b>Interest bearing</b> — Borrower must pay interest along with principal.</li><li class="point"><b>Fixed repayment period</b> — Has a specific time period for repayment.</li><li class="point"><b>Collateral/security</b> — May require assets as security (secured or unsecured).</li><li class="point"><b>Eligibility criteria</b> — Business must meet certain conditions (credit history, income, etc.) to qualify.</li><li class="point"><b>Fixed or variable interest rate</b> — Rate can be fixed or change with market conditions.</li><li class="point"><b>Legal agreement</b> — Loan is given based on a formal contract between lender and borrower.</li></ol></div>
+          <div class="conclusion-box"><p>These characteristics make business loans different from other types of loans.</p></div>
+        </div>
+      </details>
+
+      <details class="qcard" id="q-23" data-chapter="7">
+        <summary class="qsummary">
+          <span class="qtext">Fin 7.9: Write the difference between bank loan and business loan.</span>
+          <span class="tag tag-important">Important</span>
+          <span class="chev">▼</span>
+        </summary>
+        <div class="qbody">
+          <div class="cheat-wrap"><div class="sec-label">📊 Comparison Table</div><div class="table-scroll"><table class="cheat-table"><thead><tr><th>Basis</th><th>Bank Loan</th><th>Business Loan</th></tr></thead><tbody><tr><td>Meaning</td><td>A loan given by a bank for any purpose (personal or business)</td><td>A loan specifically given for business needs</td></tr><tr><td>Purpose</td><td>General purpose (can be personal or business)</td><td>Used only for business expansion, working capital, equipment, etc.</td></tr><tr><td>Collateral</td><td>Usually requires collateral/security</td><td>May be secured or unsecured depending on type</td></tr><tr><td>Interest rate</td><td>Can vary widely</td><td>Often customized based on business risk/profile</td></tr><tr><td>Eligibility</td><td>Individual or business can apply</td><td>Only businesses/entrepreneurs can apply</td></tr></tbody></table></div></div>
+          <div class="conclusion-box"><p>In short, a bank loan is a broader category, while a business loan is a specific type of loan meant only for business purposes.</p></div>
+        </div>
+      </details>
+
+      <details class="qcard" id="q-24" data-chapter="7">
+        <summary class="qsummary">
+          <span class="qtext">Fin 7.24: Mention five differences between bonds and debentures.</span>
+          <span class="tag tag-top20">Additional</span>
+          <span class="chev">▼</span>
+        </summary>
+        <div class="qbody">
+          <div class="cheat-wrap"><div class="sec-label">📊 Comparison Table</div><div class="table-scroll"><table class="cheat-table"><thead><tr><th>Basis</th><th>Bonds</th><th>Debentures</th></tr></thead><tbody><tr><td>Security</td><td>Usually secured by collateral/assets</td><td>Usually unsecured (no collateral)</td></tr><tr><td>Issuer</td><td>Issued by government or large companies</td><td>Issued mainly by companies</td></tr><tr><td>Risk</td><td>Lower risk (secured)</td><td>Higher risk (unsecured)</td></tr><tr><td>Interest rate</td><td>Generally lower interest rate</td><td>Generally higher interest rate</td></tr><tr><td>Priority</td><td>Higher priority in repayment (secured)</td><td>Lower priority in repayment</td></tr></tbody></table></div></div>
+          <div class="conclusion-box"><p>In short, bonds are generally secured with lower risk, while debentures are usually unsecured with higher risk and higher interest rate.</p></div>
+        </div>
+      </details>
+
+      <details class="qcard" id="q-25" data-chapter="8">
+        <summary class="qsummary">
+          <span class="qtext">Fin 8.1: What is meant by net present value method? Explain with an example.</span>
+          <span class="tag tag-top20">Additional</span>
+          <span class="chev">▼</span>
+        </summary>
+        <div class="qbody">
+          <div class="intro-box"><p>Net Present Value (NPV) method is a capital budgeting technique that calculates the difference between the present value of cash inflows and the present value of cash outflows of a project. If NPV is positive, the project is accepted; if negative, it is rejected.</p></div>
+          <div class="sub-section"><h3 class="sub-title">Formula</h3><p><b>NPV = Present Value of Cash Inflows − Initial Investment</b></p></div>
+          <div class="sub-section"><h3 class="sub-title">Example</h3><p>If a project requires an initial investment of Tk. 100,000 and generates a present value of future cash inflows of Tk. 120,000, then: NPV = 120,000 − 100,000 = Tk. 20,000 (Positive, so the project should be accepted)</p></div>
+        </div>
+      </details>
+
+      <details class="qcard" id="q-26" data-chapter="8">
+        <summary class="qsummary">
+          <span class="qtext">Fin 8.2: Show the difference between net present value (NPV) and internal rate of return (IRR) method.</span>
+          <span class="tag tag-top20">Additional</span>
+          <span class="chev">▼</span>
+        </summary>
+        <div class="qbody">
+          <div class="cheat-wrap"><div class="sec-label">📊 Comparison Table</div><div class="table-scroll"><table class="cheat-table"><thead><tr><th>Basis</th><th>Net Present Value (NPV)</th><th>Internal Rate of Return (IRR)</th></tr></thead><tbody><tr><td>Meaning</td><td>Difference between PV of inflows and outflows</td><td>Rate at which NPV becomes zero</td></tr><tr><td>Result shown in</td><td>Absolute value (Taka/money)</td><td>Percentage (%)</td></tr><tr><td>Decision rule</td><td>Accept if NPV is positive</td><td>Accept if IRR &gt; required rate of return</td></tr><tr><td>Reinvestment assumption</td><td>Assumes reinvestment at cost of capital</td><td>Assumes reinvestment at IRR itself</td></tr><tr><td>Ranking projects</td><td>Better for comparing mutually exclusive projects</td><td>May give conflicting ranking</td></tr></tbody></table></div></div>
+          <div class="conclusion-box"><p>In short, NPV shows value in money terms and is more reliable, while IRR shows return in percentage but can sometimes give misleading results for project comparison.</p></div>
+        </div>
+      </details>
+
+      <details class="qcard" id="q-27" data-chapter="8">
+        <summary class="qsummary">
+          <span class="qtext">Fin 8.4: Show four differences between payback period (PBP) and average rate of return (ARR).</span>
+          <span class="tag tag-important">Important</span>
+          <span class="chev">▼</span>
+        </summary>
+        <div class="qbody">
+          <div class="cheat-wrap"><div class="sec-label">📊 Comparison Table</div><div class="table-scroll"><table class="cheat-table"><thead><tr><th>Basis</th><th>Payback Period (PBP)</th><th>Average Rate of Return (ARR)</th></tr></thead><tbody><tr><td>Meaning</td><td>Time required to recover initial investment</td><td>Average annual profit as a percentage of investment</td></tr><tr><td>Time value of money</td><td>Does not consider time value of money</td><td>Does not consider time value of money either, but focuses on profit %</td></tr><tr><td>Measurement unit</td><td>Measured in years/time</td><td>Measured in percentage (%)</td></tr><tr><td>Basis of calculation</td><td>Based on cash flow</td><td>Based on accounting profit</td></tr></tbody></table></div></div>
+          <div class="conclusion-box"><p>In short, PBP focuses on how fast investment is recovered, while ARR focuses on the average profitability of the investment.</p></div>
+        </div>
+      </details>
+
+      <details class="qcard" id="q-28" data-chapter="8">
+        <summary class="qsummary">
+          <span class="qtext">Fin 8.5: Explain the concept of capital budgeting with examples.</span>
+          <span class="tag tag-important">Important</span>
+          <span class="chev">▼</span>
+        </summary>
+        <div class="qbody">
+          <div class="intro-box"><p>Capital budgeting is the process of planning and evaluating long-term investment decisions where a company decides whether to invest in a project or asset that will generate returns over several years. It helps a firm decide which projects are profitable before committing large amounts of money.</p></div>
+          <div class="sub-section"><h3 class="sub-title">Examples</h3><ol class="points-list"><li class="point">Buying new machinery for a factory.</li><li class="point">Building a new production plant.</li><li class="point">Launching a new product line.</li><li class="point">Purchasing land for business expansion.</li></ol></div>
+          <div class="conclusion-box"><p>Methods used in capital budgeting include Payback Period, ARR, NPV, and IRR to evaluate whether a project is worth investing in.</p></div>
+        </div>
+      </details>
+
+      <details class="qcard" id="q-29" data-chapter="8">
+        <summary class="qsummary">
+          <span class="qtext">Fin 8.7: Discuss the need for capital budgeting.</span>
+          <span class="tag tag-important">Important</span>
+          <span class="chev">▼</span>
+        </summary>
+        <div class="qbody">
+          <div class="intro-box"><p>Capital budgeting is needed for the following reasons:</p></div>
+          <div class="sub-section"><h3 class="sub-title">Key Points</h3><ol class="points-list"><li class="point"><b>Large investment</b> — Involves huge funds, so careful evaluation is needed.</li><li class="point"><b>Long-term effect</b> — Decisions affect the company for many years.</li><li class="point"><b>Irreversible decisions</b> — Once invested, hard to reverse without loss.</li><li class="point"><b>Risk involvement</b> — Helps assess and manage risk before investing.</li><li class="point"><b>Proper resource allocation</b> — Ensures funds are used in the most profitable projects.</li><li class="point"><b>Maximizes shareholder wealth</b> — Selects projects that increase firm value.</li><li class="point"><b>Future planning</b> — Helps in long-term growth and expansion planning.</li></ol></div>
+          <div class="conclusion-box"><p>Because of these reasons, capital budgeting is essential for making sound long-term investment decisions.</p></div>
+        </div>
+      </details>
+
+      <details class="qcard" id="q-30" data-chapter="9">
+        <summary class="qsummary">
+          <span class="qtext">Fin 9.1: Define leverage.</span>
+          <span class="tag tag-top20">Additional</span>
+          <span class="chev">▼</span>
+        </summary>
+        <div class="qbody">
+          <div class="intro-box"><p>Leverage refers to the use of fixed-cost funds (like debt or fixed assets) to increase the potential return for shareholders. It shows how a change in sales or revenue affects a company&#x27;s profit (EBIT or EPS). There are three types: <b>Operating leverage, Financial leverage, and Combined leverage.</b></p></div>
+        </div>
+      </details>
+
+      <details class="qcard" id="q-31" data-chapter="9">
+        <summary class="qsummary">
+          <span class="qtext">Fin 9.2: Discuss the types of leverage.</span>
+          <span class="tag tag-extra">Extra</span>
+          <span class="chev">▼</span>
+        </summary>
+        <div class="qbody">
+          <div class="intro-box"><p>There are three types of leverage:</p></div>
+          <div class="sub-section"><h3 class="sub-title">Key Points</h3><ol class="points-list"><li class="point"><b>Operating Leverage</b> — Use of fixed operating costs (like rent, machinery) to increase EBIT (profit) when sales increase. It measures the relationship between sales and EBIT.</li><li class="point"><b>Financial Leverage</b> — Use of fixed financial costs (like interest on debt) to increase EPS (earnings per share) for shareholders. It measures the relationship between EBIT and EPS.</li><li class="point"><b>Combined Leverage</b> — Combination of both operating and financial leverage. It measures the overall effect of sales change on EPS.</li></ol></div>
+          <div class="conclusion-box"><p>These types of leverage help analyze how fixed costs affect a company&#x27;s profit and risk.</p></div>
+        </div>
+      </details>
+
+      <details class="qcard" id="q-32" data-chapter="9">
+        <summary class="qsummary">
+          <span class="qtext">Fin 9.3: Write the difference between operating leverage and financial leverage.</span>
+          <span class="tag tag-extra">Extra</span>
+          <span class="chev">▼</span>
+        </summary>
+        <div class="qbody">
+          <div class="cheat-wrap"><div class="sec-label">📊 Comparison Table</div><div class="table-scroll"><table class="cheat-table"><thead><tr><th>Basis</th><th>Operating Leverage</th><th>Financial Leverage</th></tr></thead><tbody><tr><td>Meaning</td><td>Use of fixed operating costs</td><td>Use of fixed financial costs (debt)</td></tr><tr><td>Relationship</td><td>Between sales and EBIT</td><td>Between EBIT and EPS</td></tr><tr><td>Cause</td><td>Fixed costs like rent, depreciation</td><td>Fixed costs like interest on loan</td></tr><tr><td>Risk type</td><td>Business risk</td><td>Financial risk</td></tr><tr><td>Formula</td><td>% change in EBIT ÷ % change in Sales</td><td>% change in EPS ÷ % change in EBIT</td></tr></tbody></table></div></div>
+          <div class="conclusion-box"><p>In short, operating leverage relates to fixed operating costs affecting EBIT, while financial leverage relates to fixed financial costs (debt) affecting EPS.</p></div>
+        </div>
+      </details>
+
+      <details class="qcard" id="q-33" data-chapter="9">
+        <summary class="qsummary">
+          <span class="qtext">Fin 9.6: What are the characteristics of an optimum capital structure?</span>
+          <span class="tag tag-important">Important</span>
+          <span class="chev">▼</span>
+        </summary>
+        <div class="qbody">
+          <div class="intro-box"><p>Characteristics of an optimum capital structure:</p></div>
+          <div class="sub-section"><h3 class="sub-title">Key Points</h3><ol class="points-list"><li class="point"><b>Maximum value</b> — Maximizes the value of the firm.</li><li class="point"><b>Minimum cost of capital</b> — Keeps the overall cost of capital as low as possible.</li><li class="point"><b>Balanced risk</b> — Proper balance between debt and equity to manage risk.</li><li class="point"><b>Flexibility</b> — Allows the firm to raise additional funds easily when needed.</li><li class="point"><b>Control</b> — Does not dilute ownership/control of existing owners too much.</li><li class="point"><b>Solvency</b> — Ensures the firm can meet its debt obligations without financial distress.</li><li class="point"><b>Profitability</b> — Increases earnings per share (EPS) for shareholders.</li></ol></div>
+          <div class="conclusion-box"><p>An optimum capital structure balances debt and equity to achieve maximum firm value with minimum risk.</p></div>
+        </div>
+      </details>
+
+      <details class="qcard" id="q-34" data-chapter="10">
+        <summary class="qsummary">
+          <span class="qtext">Fin 10.1: Discuss the objectives of Bangladesh Bank.</span>
+          <span class="tag tag-top20">Additional</span>
+          <span class="chev">▼</span>
+        </summary>
+        <div class="qbody">
+          <div class="intro-box"><p>Objectives of Bangladesh Bank:</p></div>
+          <div class="sub-section"><h3 class="sub-title">Key Points</h3><ol class="points-list"><li class="point"><b>Regulate currency issue</b> — Sole authority to issue and manage currency notes.</li><li class="point"><b>Maintain price stability</b> — Controls inflation and stabilizes the value of money.</li><li class="point"><b>Regulate monetary policy</b> — Controls money supply and credit in the economy.</li><li class="point"><b>Supervise banking system</b> — Regulates and supervises all banks and financial institutions.</li><li class="point"><b>Maintain foreign exchange reserve</b> — Manages foreign currency reserves and exchange rate.</li><li class="point"><b>Promote economic growth</b> — Supports industrial and agricultural development through credit policy.</li><li class="point"><b>Ensure financial stability</b> — Maintains a sound and stable financial system in the country.</li></ol></div>
+          <div class="conclusion-box"><p>These objectives help Bangladesh Bank act as the central bank and regulator of the country&#x27;s financial system.</p></div>
+        </div>
+      </details>
+
+      <details class="qcard" id="q-35" data-chapter="10">
+        <summary class="qsummary">
+          <span class="qtext">Fin 10.6: Discuss the functions of the World Bank.</span>
+          <span class="tag tag-extra">Extra</span>
+          <span class="chev">▼</span>
+        </summary>
+        <div class="qbody">
+          <div class="intro-box"><p>Functions of the World Bank:</p></div>
+          <div class="sub-section"><h3 class="sub-title">Key Points</h3><ol class="points-list"><li class="point"><b>Provide loans</b> — Gives long-term loans to developing countries for development projects.</li><li class="point"><b>Technical assistance</b> — Provides expert advice and technical support to member countries.</li><li class="point"><b>Poverty reduction</b> — Funds projects aimed at reducing poverty and improving living standards.</li><li class="point"><b>Infrastructure development</b> — Finances projects like roads, energy, education, and health.</li><li class="point"><b>Promote economic growth</b> — Supports policies that encourage sustainable economic development.</li><li class="point"><b>Research and data</b> — Conducts research and provides economic data/reports for member countries.</li><li class="point"><b>Capacity building</b> — Helps countries build institutional and human capacity for development.</li></ol></div>
+          <div class="conclusion-box"><p>These functions help the World Bank support global economic development, especially in developing nations.</p></div>
+        </div>
+      </details>
+    </div>
+
+  </div>
+
+  <script>
+    document.getElementById('expandAll').onclick = function () {
+      document.querySelectorAll('.qcard').forEach(d => d.open = true);
+    };
+    document.getElementById('collapseAll').onclick = function () {
+      document.querySelectorAll('.qcard').forEach(d => d.open = false);
+    };
+
+    let activeChapter = 'all';
+
+    function applyFilters() {
+      const q = searchBox.value.trim().toLowerCase();
+      document.querySelectorAll('.qcard').forEach(card => {
+        const text = card.textContent.toLowerCase();
+        const chapterMatch = activeChapter === 'all' || card.getAttribute('data-chapter') === activeChapter;
+        const searchMatch = q === '' || text.includes(q);
+        if (chapterMatch && searchMatch) {
+          card.classList.remove('hidden');
+          if (q !== '') card.open = true;
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+      document.querySelectorAll('.toc-item').forEach(item => {
+        const text = item.textContent.toLowerCase();
+        const chapterMatch = activeChapter === 'all' || item.getAttribute('data-chapter') === activeChapter;
+        const searchMatch = q === '' || text.includes(q);
+        item.style.display = (chapterMatch && searchMatch) ? '' : 'none';
+      });
+    }
+
+    const searchBox = document.getElementById('searchBox');
+    searchBox.addEventListener('input', applyFilters);
+
+    document.getElementById('chapterFilter').addEventListener('click', function (e) {
+      const btn = e.target.closest('button[data-chapter]');
+      if (!btn) return;
+      activeChapter = btn.getAttribute('data-chapter');
+      document.querySelectorAll('#chapterFilter button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      applyFilters();
+    });
+
+    document.querySelectorAll('.toc-item').forEach(item => {
+      item.addEventListener('click', function (e) {
+        const id = this.getAttribute('data-target');
+        const card = document.getElementById(id);
+        if (card) card.open = true;
+      });
+    });
+
+    (function () {
+      const STORAGE_KEY = 'finance-exam-notes-done-v1';
+      const allCards = Array.from(document.querySelectorAll('.qcard'));
+      const totalCount = allCards.length;
+
+      function loadDone() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          return raw ? JSON.parse(raw) : {};
+        } catch (e) {
+          return {};
+        }
+      }
+
+      function saveDone(state) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) { }
+      }
+
+      let doneState = loadDone();
+
+      function updateProgress() {
+        const doneCount = Object.values(doneState).filter(Boolean).length;
+        const pct = totalCount ? Math.round((doneCount / totalCount) * 100) : 0;
+        const label = document.getElementById('progressLabel');
+        const pctEl = document.getElementById('progressPct');
+        const fill = document.getElementById('progressFill');
+        if (label) label.textContent = `Done: ${doneCount} / ${totalCount}`;
+        if (pctEl) pctEl.textContent = pct + '%';
+        if (fill) fill.style.width = pct + '%';
+      }
+
+      function setDone(id, isDone) {
+        doneState[id] = isDone;
+        saveDone(doneState);
+        applyVisual(id, isDone);
+        updateProgress();
+        if (isDone) {
+          const card = document.getElementById(id);
+          if (card) {
+            card.open = false;
+            requestAnimationFrame(() => {
+              card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+          }
+        }
+      }
+
+      function applyVisual(id, isDone) {
+        const card = document.getElementById(id);
+        const tocItem = document.querySelector(`.toc-item[data-target="${id}"]`);
+        if (card) card.classList.toggle('is-done', !!isDone);
+        if (tocItem) {
+          tocItem.classList.toggle('is-done', !!isDone);
+          const cb = tocItem.querySelector('.done-check');
+          if (cb) cb.checked = !!isDone;
+        }
+        if (card) {
+          const cb = card.querySelector('.qsummary .done-check');
+          if (cb) cb.checked = !!isDone;
+          const btn = card.querySelector('.done-bottom-btn');
+          if (btn) {
+            btn.classList.toggle('is-marked', !!isDone);
+            btn.textContent = isDone
+              ? '✅ Marked as done (click to unmark)'
+              : '✓ Done reading, mark as complete';
+          }
+        }
+      }
+
+      document.querySelectorAll('.toc-item').forEach(item => {
+        const id = item.getAttribute('data-target');
+        const cb = document.createElement('input');
+        cb.type = 'checkbox';
+        cb.className = 'done-check';
+        cb.title = 'Mark as done';
+        cb.checked = !!doneState[id];
+        cb.addEventListener('click', function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+        });
+        cb.addEventListener('change', function (e) {
+          setDone(id, cb.checked);
+        });
+        item.insertBefore(cb, item.firstChild);
+      });
+
+      allCards.forEach(card => {
+        const id = card.id;
+        const summary = card.querySelector('.qsummary');
+        if (!summary) return;
+        const cb = document.createElement('input');
+        cb.type = 'checkbox';
+        cb.className = 'done-check';
+        cb.title = 'Mark as done';
+        cb.checked = !!doneState[id];
+        cb.addEventListener('click', function (e) {
+          e.stopPropagation();
+        });
+        cb.addEventListener('change', function (e) {
+          setDone(id, cb.checked);
+        });
+        summary.insertBefore(cb, summary.firstChild);
+      });
+
+      allCards.forEach(card => {
+        const id = card.id;
+        const qbody = card.querySelector('.qbody');
+        if (!qbody) return;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'done-bottom-btn';
+        if (doneState[id]) btn.classList.add('is-marked');
+        btn.textContent = doneState[id]
+          ? '✅ Marked as done (click to unmark)'
+          : '✓ Done reading, mark as complete';
+        btn.addEventListener('click', function () {
+          setDone(id, !doneState[id]);
+        });
+        qbody.appendChild(btn);
+      });
+
+      const resetBtn = document.getElementById('resetDone');
+      if (resetBtn) {
+        resetBtn.addEventListener('click', function () {
+          if (!confirm('Clear the "done" mark for all questions?')) return;
+          doneState = {};
+          saveDone(doneState);
+          allCards.forEach(card => applyVisual(card.id, false));
+          updateProgress();
+        });
+      }
+
+      allCards.forEach(card => applyVisual(card.id, !!doneState[card.id]));
+      updateProgress();
+    })();
+  </script>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('sw.js').catch(function () {
+        });
+      });
+    }
+  </script>
+
+  <script>
+    document.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+    document.addEventListener('selectstart', function (e) { e.preventDefault(); });
+    document.addEventListener('copy', function (e) { e.preventDefault(); });
+    document.addEventListener('keydown', function (e) {
+      const key = e.key.toLowerCase();
+      if ((e.ctrlKey || e.metaKey) && (key === 'c' || key === 'a' || key === 'x' || key === 'u')) {
+        e.preventDefault();
+      }
+    });
+  </script>
+
+</body>
+</html>
